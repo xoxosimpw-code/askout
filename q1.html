@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Question 1 💋</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(135deg,#fff0f5,#ffe6eb,#ffffff);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  font-family:'Fredoka', sans-serif;
+  color:#6b1c3a;
+}
+
+h1{
+  font-family:'Pacifico', cursive;
+  font-size:56px;
+  margin-bottom:10px;
+  z-index:5;
+}
+
+p{
+  font-size:26px;
+  max-width:720px;
+  line-height:1.7;
+  z-index:5;
+}
+
+input{
+  padding:14px;
+  font-size:20px;
+  border-radius:30px;
+  border:2px solid #ffb6c1;
+  outline:none;
+  margin-top:20px;
+  text-align:center;
+  width:260px;
+  z-index:5;
+}
+
+button{
+  margin-top:18px;
+  padding:12px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:#ff6f91;
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 18px rgba(255,111,145,.6);
+  z-index:5;
+}
+
+/* HEART PHOTOS */
+.heart-photo{
+  position:fixed;
+  width:120px;
+  height:120px;
+  object-fit:cover;
+  clip-path: path(
+    "M60 20 C60 0 0 0 0 40 
+     C0 80 60 110 60 110 
+     C60 110 120 80 120 40 
+     C120 0 60 0 60 20 Z"
+  );
+  box-shadow:0 0 30px rgba(255,120,160,.7);
+  opacity:.75;
+  animation:floatUp linear infinite;
+  pointer-events:none;
+  z-index:0;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(120vh);}
+  to{transform:translateY(-150vh);}
+}
+
+/* FLOATING EMOJIS */
+.float{
+  position:fixed;
+  font-size:22px;
+  animation:rise linear infinite;
+  opacity:.7;
+  pointer-events:none;
+  z-index:1;
+}
+
+@keyframes rise{
+  from{transform:translateY(120vh);}
+  to{transform:translateY(-140vh);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Question 1 💋</h1>
+
+<p>
+When did our lips touch each other  
+for the first time everrr? 😽💞
+</p>
+
+<input id="answer" placeholder="type hereee 💭">
+<button onclick="check()">Submit 💌</button>
+
+<audio id="bgMusic" loop></audio>
+
+<script>
+/* PLAY CONTINUING MUSIC */
+window.onload = () => {
+  const music = localStorage.getItem("currentMusic");
+  if(music){
+    const audio = document.getElementById("bgMusic");
+    audio.src = music;
+    audio.play().catch(()=>{});
+  }
+};
+
+/* ANSWER CHECK */
+function check(){
+  let a=document.getElementById("answer").value
+    .toLowerCase()
+    .replace(/\s+/g,"");
+
+  if(a==="7may"||a==="may7"||a==="7may25"||a==="may725"){
+    localStorage.setItem("currentMusic","music3.mp3");
+
+    const audio=document.getElementById("bgMusic");
+    audio.src="music3.mp3";
+    audio.play();
+
+    setTimeout(()=>{
+      window.location.href="q2.html";
+    },500);
+  }else{
+    alert("hehe nooo 😼 try again baby 💕");
+  }
+}
+
+/* HEART PHOTOS */
+const photos=["pic4.jpeg","pic5.jpeg","pic6.jpeg","pic7.jpeg","pic8.jpeg"];
+for(let i=0;i<20;i++){
+  const img=document.createElement("img");
+  img.src=photos[i%photos.length];
+  img.className="heart-photo";
+  img.style.left=Math.random()*100+"vw";
+  img.style.animationDuration=6+Math.random()*6+"s";
+  img.style.animationDelay=(-Math.random()*12)+"s";
+  img.style.transform=`scale(${0.7+Math.random()*0.5})`;
+  document.body.appendChild(img);
+}
+
+/* 💋 EXTRA MWAH + STICKERS */
+const floats=[
+  "mwahhh 💋","💋","😽","😻","🐱","❤️","💖","😘","😚","💞",
+  "💘","💝","👄","🥰","😍","💓","😗","😙","💟"
+];
+
+for(let i=0;i<70;i++){
+  const f=document.createElement("div");
+  f.className="float";
+  f.innerText=floats[Math.floor(Math.random()*floats.length)];
+  f.style.left=Math.random()*100+"vw";
+  f.style.fontSize=18+Math.random()*12+"px";
+  f.style.animationDuration=6+Math.random()*8+"s";
+  f.style.animationDelay=(-Math.random()*12)+"s";
+  document.body.appendChild(f);
+}
+
+/* HINT */
+const hint=document.createElement("div");
+hint.innerText="hint: dd / month / yy";
+hint.style.position="fixed";
+hint.style.bottom="12px";
+hint.style.opacity=".35";
+hint.style.fontSize="16px";
+document.body.appendChild(hint);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>I Love You 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:url("pic16.jpeg") center/cover no-repeat;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Montserrat', sans-serif;
+  overflow:hidden;
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  z-index:1;
+}
+
+.container{
+  position:relative;
+  z-index:3;
+  max-width:900px;
+  text-align:center;
+  color:white;
+  padding:50px;
+}
+
+h1{
+  font-family:'Playfair Display', serif;
+  font-size:48px;
+  margin-bottom:25px;
+}
+
+p{
+  font-size:22px;
+  line-height:1.7;
+  opacity:.95;
+}
+
+/* typing text */
+#typing{
+  font-family:'Playfair Display', serif;
+  font-size:44px;
+  margin-top:30px;
+  min-height:60px;
+}
+
+/* floating hearts & flowers */
+.float{
+  position:fixed;
+  bottom:-40px;
+  font-size:24px;
+  animation:up linear infinite;
+  opacity:.85;
+  z-index:2;
+}
+@keyframes up{
+  to{transform:translateY(-120vh); opacity:0}
+}
+
+/* photo montage */
+.photo{
+  position:fixed;
+  width:130px;
+  border-radius:20px;
+  opacity:0;
+  animation:photoFloat 12s forwards;
+  z-index:2;
+}
+@keyframes photoFloat{
+  0%{opacity:0; transform:scale(.8)}
+  20%{opacity:.9}
+  100%{transform:translateY(-120vh) scale(1)}
+}
+
+/* fade to black */
+.fadeOut{
+  position:fixed;
+  inset:0;
+  background:black;
+  opacity:0;
+  z-index:10;
+  animation:fadeBlack 6s forwards;
+}
+@keyframes fadeBlack{
+  to{opacity:1}
+}
+
+/* final message */
+.finalText{
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Playfair Display', serif;
+  font-size:52px;
+  color:white;
+  opacity:0;
+  z-index:11;
+  animation:finalReveal 5s forwards;
+}
+@keyframes finalReveal{
+  to{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+  <h1>This is all I could ever dream of 💭💖</h1>
+
+  <p>
+    I love you more than I could ever express.<br><br>
+
+    Thank you for always being there by my side,<br>
+    for loving me endlessly and without boundaries.<br><br>
+
+    I loveeee you sooo sooo sooo fkin muchhh.
+    you are the best thing that has ever happened 
+     to me bae   <br>
+    Happy Valentine’s boo 💐💋
+  </p>
+
+  <div id="typing"></div>
+</div>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+  <source src="music7.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* floating hearts & flowers */
+const floatThings=["💖","🌸","💐","💘","🌹","✨"];
+setInterval(()=>{
+  let f=document.createElement("div");
+  f.className="float";
+  f.innerText=floatThings[Math.floor(Math.random()*floatThings.length)];
+  f.style.left=Math.random()*100+"vw";
+  f.style.animationDuration=6+Math.random()*4+"s";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),10000);
+},400);
+
+/* typing animation */
+const text="I love you. Always. 💘";
+let i=0;
+const typing=document.getElementById("typing");
+setInterval(()=>{
+  if(i<text.length){
+    typing.innerHTML+=text.charAt(i);
+    i++;
+  }
+},120);
+
+/* photo montage */
+const photos=["pic18.jpeg","pic22.jpeg","pic19.jpeg","pic20.jpeg","pic21.jpeg"];
+setTimeout(()=>{
+  photos.forEach((p,i)=>{
+    let img=document.createElement("img");
+    img.src=p;
+    img.className="photo";
+    img.style.left=Math.random()*80+10+"vw";
+    img.style.bottom="-150px";
+    img.style.animationDelay=i*1.5+"s";
+    document.body.appendChild(img);
+  });
+},4000);
+
+/* fade to black */
+setTimeout(()=>{
+  let f=document.createElement("div");
+  f.className="fadeOut";
+  document.body.appendChild(f);
+},22000);
+
+/* FINAL MESSAGE */
+setTimeout(()=>{
+  let t=document.createElement("div");
+  t.className="finalText";
+  t.innerHTML="mwahhh billu 💋";
+  document.body.appendChild(t);
+},26000);
+</script>
+
+</body>
+</html>

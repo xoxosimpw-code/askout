@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Happy Valentine’s 💖</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      font-family:'Fredoka', sans-serif;
+      background:linear-gradient(-45deg,#2b0018,#000,#3b0025,#000);
+      background-size:400% 400%;
+      animation:bg 12s ease infinite;
+      color:#ffe6f2;
+    }
+
+    h1{
+      font-family:'Pacifico', cursive;
+      font-size:64px;
+      color:#ff7eb6;
+      text-shadow:0 0 25px rgba(255,126,182,.9);
+      animation:pulse 2.5s infinite;
+      z-index:3;
+    }
+
+    p{
+      font-size:26px;
+      max-width:720px;
+      line-height:1.8;
+      z-index:3;
+      animation:floatText 4s ease-in-out infinite;
+    }
+
+    button{
+      margin-top:34px;
+      padding:16px 46px;
+      font-size:22px;
+      border:none;
+      border-radius:40px;
+      background:linear-gradient(135deg,#ff5fa2,#ff9ed2);
+      color:white;
+      cursor:pointer;
+      box-shadow:0 0 35px rgba(255,95,162,.9);
+      transition:.3s;
+      z-index:3;
+    }
+
+    button:hover{
+      transform:scale(1.12);
+    }
+
+    /* floating emojis & text */
+    .float{
+      position:fixed;
+      bottom:-40px;
+      font-size:24px;
+      animation:rise linear infinite;
+      opacity:.85;
+      pointer-events:none;
+      z-index:1;
+    }
+
+    /* floating photos */
+    .photo{
+      position:fixed;
+      border-radius:26px;
+      opacity:.8;
+      box-shadow:0 0 30px rgba(255,182,217,.8);
+      animation:photoFloat linear infinite;
+      z-index:0;
+      pointer-events:none;
+    }
+
+    @keyframes rise{
+      from{transform:translateY(0);}
+      to{transform:translateY(-140vh);}
+    }
+
+    @keyframes photoFloat{
+      0%{transform:translateY(0) translateX(0);}
+      50%{transform:translateY(-70vh) translateX(60px);}
+      100%{transform:translateY(-160vh) translateX(-60px);}
+    }
+
+    @keyframes pulse{
+      0%{transform:scale(1);}
+      50%{transform:scale(1.08);}
+      100%{transform:scale(1);}
+    }
+
+    @keyframes floatText{
+      0%{transform:translateY(0);}
+      50%{transform:translateY(-12px);}
+      100%{transform:translateY(0);}
+    }
+
+    @keyframes bg{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Hiiii Boooo 💖</h1>
+
+<p>
+Happppyyy Valentine’s monthh 🥺💕<br><br>
+I have thissss veryyy cuteee quiz type shi for youuuu 😌<br>
+If you passss… there’s a surprise for uu 👀💘<br><br>
+I loveee youu sooo much 💞<br>
+Good luckkk 💋
+</p>
+
+<button onclick="startQuiz()">Start Quiz 💘</button>
+
+<!-- background music holder -->
+<audio id="bgMusic" loop></audio>
+
+<script>
+/* CONTINUE MUSIC FROM INDEX (pretty boy) */
+window.onload = () => {
+  const saved = localStorage.getItem("currentMusic");
+  if(saved){
+    const audio = document.getElementById("bgMusic");
+    audio.src = saved;
+    audio.play();
+  }
+};
+
+/* START QUIZ → SWITCH TO music2 → CONTINUE TO q1 */
+function startQuiz(){
+  localStorage.setItem("currentMusic","music2.mp3");
+
+  const audio = document.getElementById("bgMusic");
+  audio.src = "music2.mp3";
+  audio.play();
+
+  setTimeout(()=>{
+    window.location.href="q1.html";
+  },600);
+}
+
+/* FLOATING TEXTS */
+const texts=["LOVE U 💕","mwahhh 💋","💖","💘","😘","😻","❤️"];
+for(let i=0;i<45;i++){
+  let s=document.createElement("div");
+  s.className="float";
+  s.innerText=texts[Math.floor(Math.random()*texts.length)];
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=6+Math.random()*6+"s";
+  s.style.animationDelay=(-Math.random()*10)+"s";
+  document.body.appendChild(s);
+}
+
+/* FLOATING PHOTOS (NOT COLLAPSING) */
+const photos=["pic1.jpeg","pic2.jpeg","pic3.jpeg","pic4.jpeg","pic5.jpeg"];
+photos.forEach(p=>{
+  let img=document.createElement("img");
+  img.src=p;
+  img.className="photo";
+  img.style.left=Math.random()*100+"vw";
+  img.style.top=Math.random()*100+"vh";
+  img.style.width=90+Math.random()*120+"px";
+  img.style.animationDuration=35+Math.random()*30+"s";
+  img.style.animationDelay=(-Math.random()*40)+"s";
+  document.body.appendChild(img);
+});
+</script>
+
+</body>
+</html>

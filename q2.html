@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Question 2 🍝💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  font-family:'Fredoka', sans-serif;
+  color:#5c1a33;
+}
+
+/* COLLAGE BACKGROUND */
+.collage{
+  position:fixed;
+  inset:0;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(2,1fr);
+  z-index:-2;
+}
+
+.collage img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(0.85);
+}
+
+/* overlay tint */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(255,240,246,0.6);
+  z-index:-1;
+}
+
+/* main content */
+.content{
+  position:relative;
+  z-index:5;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+h1{
+  font-family:'Pacifico', cursive;
+  font-size:60px;
+  margin-bottom:10px;
+}
+
+p{
+  font-size:28px;
+  max-width:750px;
+  line-height:1.6;
+}
+
+input{
+  margin-top:20px;
+  padding:14px 20px;
+  font-size:20px;
+  border-radius:30px;
+  border:2px solid #ffb6c1;
+  outline:none;
+  width:280px;
+  text-align:center;
+}
+
+button{
+  margin-top:18px;
+  padding:12px 34px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:#ff6f91;
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 18px rgba(255,111,145,.6);
+}
+
+/* floating hearts & stickers */
+.float{
+  position:fixed;
+  font-size:22px;
+  animation:floatUp linear infinite;
+  opacity:.75;
+  pointer-events:none;
+  z-index:3;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(120vh);}
+  to{transform:translateY(-140vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC CONTINUITY -->
+<audio id="bgMusic" loop></audio>
+
+<script>
+window.onload = () => {
+  const music = localStorage.getItem("currentMusic");
+  if(music){
+    const audio = document.getElementById("bgMusic");
+    audio.src = music;
+    audio.play().catch(()=>{});
+  }
+};
+</script>
+
+<!-- COLLAGE -->
+<div class="collage">
+  <img src="pic9.jpeg">
+  <img src="pic10.jpeg">
+  <img src="pic11.jpeg">
+  <img src="pic12.jpeg">
+  <img src="pic13.jpeg">
+  <img src="pic14.jpeg">
+</div>
+
+<div class="overlay"></div>
+
+<div class="content">
+  <h1>Question 2 😼🍝</h1>
+
+  <p>
+    okayyy smarty pants 😌  
+    <br><br>
+    what is <b>MY</b> comfort food??? 💕  
+    the one that fixes everything 😽
+  </p>
+
+  <input id="answer" placeholder="think harder 👀">
+  <button onclick="check()">lock it in 💌</button>
+</div>
+
+<script>
+function check(){
+  let a=document.getElementById("answer").value
+    .toLowerCase()
+    .replace(/\s+/g,"");
+
+  if(
+    a.includes("pasta") ||
+    a.includes("fries") ||
+    a.includes("saru")
+  ){
+    localStorage.setItem("currentMusic","music4.mp3");
+
+    const audio=document.getElementById("bgMusic");
+    audio.src="music4.mp3";
+    audio.play();
+
+    setTimeout(()=>{
+      window.location.href="q3.html";
+    },500);
+  }else{
+    alert("nahhh 😼 think food + love + meee 💕");
+  }
+}
+
+/* 💖 EXTRA FLOATING STICKERS */
+const floats=[
+  "💖","💋","😽","🍝","🍟","🐱","mwah 💋","❤️","😻",
+  "🥰","💘","😍","😚","😋","💞","🍕","👄"
+];
+
+for(let i=0;i<75;i++){
+  const f=document.createElement("div");
+  f.className="float";
+  f.innerText=floats[Math.floor(Math.random()*floats.length)];
+  f.style.left=Math.random()*100+"vw";
+  f.style.fontSize=18+Math.random()*14+"px";
+  f.style.animationDuration=6+Math.random()*8+"s";
+  f.style.animationDelay=(-Math.random()*12)+"s";
+  document.body.appendChild(f);
+}
+</script>
+
+</body>
+</html>
